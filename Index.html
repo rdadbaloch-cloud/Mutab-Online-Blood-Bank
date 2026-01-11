@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Blood Donation App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #c62828;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 15px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #c62828;
+      margin-top: 25px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background: #c62828;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b71c1c;
+    }
+
+    .card {
+      background: white;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .actions a {
+      display: inline-block;
+      margin-right: 10px;
+      text-decoration: none;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .actions a.call {
+      background: #1565c0;
+    }
+
+    .actions a.whatsapp {
+      background: #2e7d32;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🩸 Online Blood Donation</h1>
+  <p>Save Lives – Find Blood Easily</p>
+</header>
+
+<div class="container">
+
+  <!-- Donor Registration -->
+  <h2>Donor Registration</h2>
+
+  <input type="text" id="name" placeholder="Full Name">
+  <input type="text" id="mobile" placeholder="Mobile Number (03XXXXXXXXX)">
+
+  <select id="district">
+    <option value="">Select District</option>
+    <option>Awaran</option>
+    <option>Barkhan</option>
+    <option>Chagai</option>
+    <option>Dera Bugti</option>
+    <option>Duki</option>
+    <option>Gwadar</option>
+    <option>Harnai</option>
+    <option>Hub</option>
+    <option>Jhal Magsi</option>
+    <option>Kalat</option>
+    <option>Kachhi (Bolan)</option>
+    <option>Kech (Turbat)</option>
+    <option>Kharan</option>
+    <option>Khuzdar</option>
+    <option>Killa Abdullah</option>
+    <option>Killa Saifullah</option>
+    <option>Kohlu</option>
+    <option>Lasbela</option>
+    <option>Loralai</option>
+    <option>Mastung</option>
+    <option>Musakhel</option>
+    <option>Nasirabad</option>
+    <option>Nushki</option>
+    <option>Panjgur</option>
+    <option>Pishin</option>
+    <option>Quetta</option>
+    <option>Sherani</option>
+    <option>Sibi</option>
+    <option>Sohbatpur</option>
+    <option>Surab</option>
+    <option>Washuk</option>
+    <option>Zhob</option>
+    <option>Ziarat</option>
+    <option>Usta Muhammad</option>
+  </select>
+
+  <select id="bloodGroup">
+    <option value="">Select Blood Group</option>
+    <option>A+</option><option>A-</option>
+    <option>B+</option><option>B-</option>
+    <option>AB+</option><option>AB-</option>
+    <option>O+</option><option>O-</option>
+  </select>
+
+  <button onclick="registerDonor()">Register as Donor</button>
+  <div class="msg" id="registerMsg"></div>
+
+  <!-- Blood Search -->
+  <h2>Search Blood</h2>
+
+  <select id="searchBlood">
+    <option value="">Select Blood Group</option>
+    <option>A+</option><option>A-</option>
+    <option>B+</option><option>B-</option>
+    <option>AB+</option><option>AB-</option>
+    <option>O+</option><option>O-</option>
+  </select>
+
+  <select id="searchDistrict">
+    <option value="">Select District</option>
+    <option>Awaran</option>
+    <option>Barkhan</option>
+    <option>Chagai</option>
+    <option>Dera Bugti</option>
+    <option>Duki</option>
+    <option>Gwadar</option>
+    <option>Harnai</option>
+    <option>Hub</option>
+    <option>Jhal Magsi</option>
+    <option>Kalat</option>
+    <option>Kachhi (Bolan)</option>
+    <option>Kech (Turbat)</option>
+    <option>Kharan</option>
+    <option>Khuzdar</option>
+    <option>Killa Abdullah</option>
+    <option>Killa Saifullah</option>
+    <option>Kohlu</option>
+    <option>Lasbela</option>
+    <option>Loralai</option>
+    <option>Mastung</option>
+    <option>Musakhel</option>
+    <option>Nasirabad</option>
+    <option>Nushki</option>
+    <option>Panjgur</option>
+    <option>Pishin</option>
+    <option>Quetta</option>
+    <option>Sherani</option>
+    <option>Sibi</option>
+    <option>Sohbatpur</option>
+    <option>Surab</option>
+    <option>Washuk</option>
+    <option>Zhob</option>
+    <option>Ziarat</option>
+    <option>Usta Muhammad</option>
+  </select>
+
+  <button onclick="searchBlood()">Search</button>
+
+  <div id="results"></div>
+
+</div>
+
+<script>
+  function getDonors() {
+    return JSON.parse(localStorage.getItem("donors")) || [];
+  }
+
+  function saveDonors(donors) {
+    localStorage.setItem("donors", JSON.stringify(donors));
+  }
+
+  function registerDonor() {
+    const name = document.getElementById("name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const district = document.getElementById("district").value;
+    const bloodGroup = document.getElementById("bloodGroup").value;
+    const msg = document.getElementById("registerMsg");
+
+    if (!name || !mobile || !district || !bloodGroup) {
+      msg.innerText = "Please fill all fields.";
+      msg.style.color = "red";
+      return;
+    }
+
+    let donors = getDonors();
+
+    if (donors.find(d => d.mobile === mobile)) {
+      msg.innerText = "This mobile number is already registered.";
+      msg.style.color = "red";
+      return;
+    }
+
+    donors.push({ name, mobile, district, bloodGroup });
+    saveDonors(donors);
+
+    msg.innerText = "You have been successfully registered as a blood donor.";
+    msg.style.color = "green";
+
+    document.getElementById("name").value = "";
+    document.getElementById("mobile").value = "";
+    document.getElementById("district").value = "";
+    document.getElementById("bloodGroup").value = "";
+  }
+
+  function searchBlood() {
+    const bg = document.getElementById("searchBlood").value;
+    const dist = document.getElementById("searchDistrict").value;
+    const resultsDiv = document.getElementById("results");
+
+    resultsDiv.innerHTML = "";
+
+    if (!bg || !dist) {
+      resultsDiv.innerHTML = "<p>Please select blood group and district.</p>";
+      return;
+    }
+
+    let donors = getDonors();
+    let filtered = donors.filter(d => d.bloodGroup === bg && d.district === dist);
+
+    if (filtered.length === 0) {
+      resultsDiv.innerHTML = "<p>No donors found.</p>";
+      return;
+    }
+
+    filtered.forEach(d => {
+      resultsDiv.innerHTML += `
+        <div class="card">
+          <strong>${d.name}</strong><br>
+          Blood Group: ${d.bloodGroup}<br>
+          District: ${d.district}<br>
+          <div class="actions">
+            <a class="call" href="tel:${d.mobile}">Call</a>
+            <a class="whatsapp" href="https://wa.me/92${d.mobile.substring(1)}" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      `;
+    });
+  }
+</script>
+
+</body>
+</html>
